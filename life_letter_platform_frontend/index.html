@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>四道人生書信生成平台</title>
+  <meta name="description" content="以道謝、道歉、道愛、道別為核心的生命書信引導平台。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card hero">
+      <p class="eyebrow">Life Letter Guide</p>
+      <h1>四道人生<br>書信生成平台</h1>
+      <p class="lead">有些話不是不想說，而是不知道怎麼開口。這個平台會透過「道謝、道歉、道愛、道別」陪你整理一封真誠的生命書信。</p>
+      <div class="notice">
+        <strong>使用提醒</strong>
+        <span>本平台不是鼓勵死亡、自傷或放棄生命，而是協助使用者整理重要關係，表達感謝、歉意、愛與祝福。此版本為純前端模板生成，不會將內容送到任何伺服器。</span>
+      </div>
+      <a class="start-link" href="#letterForm">開始書寫</a>
+    </section>
+
+    <form id="letterForm" class="card form-card">
+      <div class="section-title">
+        <p class="eyebrow">Step 1</p>
+        <h2>書信對象</h2>
+      </div>
+      <div class="grid two">
+        <label>我想寫給誰
+          <input name="recipient" placeholder="例如：媽媽、哥哥、朋友、未來的自己" required />
+        </label>
+        <label>我們的關係
+          <select name="relationship">
+            <option value="親子／家庭">親子／家庭</option>
+            <option value="手足">手足</option>
+            <option value="伴侶">伴侶</option>
+            <option value="朋友">朋友</option>
+            <option value="長輩／重要他人">長輩／重要他人</option>
+            <option value="自我">寫給自己</option>
+            <option value="其他">其他</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid two">
+        <label>希望的語氣
+          <select name="tone">
+            <option value="溫柔真誠">溫柔真誠</option>
+            <option value="平靜克制">平靜克制</option>
+            <option value="感性細膩">感性細膩</option>
+            <option value="簡短直接">簡短直接</option>
+            <option value="正式莊重">正式莊重</option>
+          </select>
+        </label>
+        <label>信件長度
+          <select name="length">
+            <option value="中版">中版</option>
+            <option value="短版">短版</option>
+            <option value="長版">長版</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="section-title">
+        <p class="eyebrow">Step 2</p>
+        <h2>人生四道</h2>
+      </div>
+
+      <label><span class="tag">道謝</span>你最想感謝對方什麼？
+        <textarea name="thanks" rows="4" placeholder="例如：謝謝你在我很累的時候陪著我，讓我知道自己不是一個人。"></textarea>
+      </label>
+      <label><span class="tag">道歉</span>有沒有想說出口的抱歉或遺憾？
+        <textarea name="sorry" rows="4" placeholder="例如：對不起以前我不太懂你的辛苦，也常常把你的關心當成理所當然。"></textarea>
+      </label>
+      <label><span class="tag">道愛</span>你想讓對方知道你有多在乎他嗎？
+        <textarea name="love" rows="4" placeholder="例如：我其實一直很愛你，只是平常不太知道怎麼說。"></textarea>
+      </label>
+      <label><span class="tag">道別</span>你想留下什麼祝福或珍重的話？
+        <textarea name="goodbye" rows="4" placeholder="例如：希望未來的你也能好好照顧自己，帶著我們一起擁有過的美好繼續生活。"></textarea>
+      </label>
+
+      <div class="button-row">
+        <button id="generateBtn" type="submit">生成我的生命書信</button>
+        <button id="clearBtn" class="secondary" type="button">清空內容</button>
+      </div>
+    </form>
+
+    <section id="resultCard" class="card result-card hidden" aria-live="polite">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">生成結果</p>
+          <h2>你的生命書信</h2>
+        </div>
+        <div class="actions">
+          <button id="copyBtn" type="button">複製文字</button>
+          <button id="downloadBtn" type="button">下載 TXT</button>
+        </div>
+      </div>
+      <pre id="resultText"></pre>
+      <details>
+        <summary>查看本次使用的語言資料庫參考</summary>
+        <pre id="referenceText"></pre>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <p>純前端 Demo 版｜資料不會上傳或儲存｜適合 GitHub Pages 部署</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
