@@ -77,7 +77,14 @@ function toneOpening(tone) {
 
 function buildParagraph(title, userText, fallback, bridge) {
   const content = ensurePunctuation(userText) || fallback;
-  return `${title}\n${bridge}${content}`;
+  return `${bridge}${content}`;
+}
+
+function smoothJoin(sentences) {
+  return sentences
+    .map(s => cleanSentence(s))
+    .filter(Boolean)
+    .join('\n\n');
 }
 
 function getFallbacks(data) {
@@ -94,34 +101,88 @@ function getFallbacks(data) {
   };
 }
 
+function relationWord(relationship) {
+  if (!relationship) return '重要的人';
+  if (relationship.includes('親子') || relationship.includes('家庭')) return '家人';
+  if (relationship.includes('手足')) return '手足';
+  if (relationship.includes('伴侶')) return '伴侶';
+  if (relationship.includes('朋友') || relationship.includes('友情')) return '朋友';
+  if (relationship.includes('自我')) return '自己';
+  return '重要的人';
+}
+
 function buildLetter(data) {
-  const recipient = cleanSentence(data.recipient) || '親愛的你';
+  const recipientRaw = cleanSentence(data.recipient) || '你';
+  const recipient = recipientRaw.replace(/^親愛的/, '');
   const tone = data.tone || '溫柔真誠';
   const length = data.length || '中版';
   const fallbacks = getFallbacks(data);
 
-  const title = `親愛的${recipient}：`;
-  const opening = toneOpening(tone);
+  const thanks = ensurePunctuation(data.thanks) || fallbacks.thanks;
+  const sorry = ensurePunctuation(data.sorry) || fallbacks.sorry;
+  const love = ensurePunctuation(data.love) || fallbacks.love;
+  const goodbye = ensurePunctuation(data.goodbye) || fallbacks.goodbye;
 
-  const thanks = buildParagraph('【道謝】', data.thanks, fallbacks.thanks, '我想先謝謝你。');
-  const sorry = buildParagraph('【道歉】', data.sorry, fallbacks.sorry, '也有一些抱歉，我想好好說出口。');
-  const love = buildParagraph('【道愛】', data.love, fallbacks.love, '還有，我想讓你知道。');
-  const goodbye = buildParagraph('【道別】', data.goodbye, fallbacks.goodbye, '最後，我想把祝福留給你。');
+  const openingMap = {
+    '溫柔真誠': `親愛的${recipient}：\n\n有些話放在心裡很久了，我想用很真誠、也很溫柔的方式，好好寫給你。`,
+    '平靜克制': `親愛的${recipient}：\n\n這些話我想了很久，最後還是希望能平靜地寫下來，讓你知道我心裡真正想說的是什麼。`,
+    '感性細膩': `親愛的${recipient}：\n\n當我回想起我們之間的那些片段，很多細小卻深刻的感受又慢慢浮現。我想把它們整理成這封信，留給你，也留給我自己。`,
+    '簡短直接': `親愛的${recipient}：\n\n我想把幾句最重要的話，好好寫給你。`,
+    '正式莊重': `親愛的${recipient}：\n\n謹以這封信，向你表達我心中重要的感謝、歉意、愛與祝福。`
+  };
+  const opening = openingMap[tone] || openingMap['溫柔真誠'];
 
-  let closing = '謝謝你出現在我的生命裡。無論未來我們以什麼樣的方式記得彼此，我都希望這份心意能被好好安放。\n\n珍重。';
-  if (tone === '簡短直接') closing = '謝謝你曾經在我的生命裡。願你平安，也願這份心意被好好留下。';
-  if (tone === '正式莊重') closing = '願這封信能承載我心中的感謝、歉意、愛與祝福，也願你在未來的日子裡平安順心。';
+  let body1 = `首先，我想謝謝你。${thanks}`;
+  let body2 = `在感謝之外，我也有一些抱歉想好好說出口。${sorry}`;
+  let body3 = `還有一件很重要的事，是我想讓你知道的。${love}`;
+  let body4 = `最後，我想把這份祝福留給你。${goodbye}`;
 
+  // 讓短版更像一封自然的短箋，不顯示四道標籤。
   if (length === '短版') {
-    return `${title}\n\n${opening}\n\n${ensurePunctuation(data.thanks) || fallbacks.thanks}\n${ensurePunctuation(data.sorry) || fallbacks.sorry}\n${ensurePunctuation(data.love) || fallbacks.love}\n${ensurePunctuation(data.goodbye) || fallbacks.goodbye}\n\n${closing}`;
+    const shortClosing = tone === '正式莊重'
+      ? '願這些文字能承載我心裡最真實的心意，也願你未來平安順心。'
+      : '謝謝你出現在我的生命裡。願你平安，也願這份心意被好好留下。';
+    return smoothJoin([
+      opening,
+      `謝謝你。${thanks}也想向你說聲對不起，${sorry}`,
+      `其實，${love}${goodbye}`,
+      shortClosing,
+      '珍重。'
+    ]);
   }
 
   if (length === '長版') {
-    const reflective = '\n\n回頭看，我才發現很多當時以為平凡的片刻，其實都悄悄留在心裡。它們可能不是轟轟烈烈的大事，卻讓我在想起你時，仍然能感覺到一種真實的連結。';
-    return `${title}\n\n${opening}${reflective}\n\n${thanks}\n\n${sorry}\n\n${love}\n\n${goodbye}\n\n${closing}`;
+    const reflection = `回頭看，我才發現很多當時以為平凡的片刻，其實都悄悄留在心裡。它們可能不是轟轟烈烈的大事，卻讓我在想起你時，仍然能感覺到一種真實的連結。`;
+    const transition = `也因為如此，這封信不只是想告訴你我記得什麼，更是想把那些平常沒有說完整的心意，好好放進文字裡。`;
+    const closing = tone === '正式莊重'
+      ? '願這封信能承載我心中的感謝、歉意、愛與祝福，也願你在未來的日子裡平安順心。'
+      : '謝謝你出現在我的生命裡。無論未來我們以什麼樣的方式記得彼此，我都希望這份心意能被好好安放。';
+    return smoothJoin([
+      opening,
+      reflection,
+      transition,
+      body1,
+      body2,
+      body3,
+      body4,
+      closing,
+      '珍重。'
+    ]);
   }
 
-  return `${title}\n\n${opening}\n\n${thanks}\n\n${sorry}\n\n${love}\n\n${goodbye}\n\n${closing}`;
+  const closing = tone === '正式莊重'
+    ? '願這封信能承載我心中的感謝、歉意、愛與祝福，也願你在未來的日子裡平安順心。'
+    : '謝謝你出現在我的生命裡。無論未來我們以什麼樣的方式記得彼此，我都希望這份心意能被好好安放。';
+
+  return smoothJoin([
+    opening,
+    body1,
+    body2,
+    body3,
+    body4,
+    closing,
+    '珍重。'
+  ]);
 }
 
 function buildReferences(data) {
