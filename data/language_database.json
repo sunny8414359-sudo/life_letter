@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "name": "人生四道語言資料庫",
+    "version": "0.2",
+    "note": "由真人書信／遺書片段摘要化、匿名化、標註化而成；不保存完整原文，平台使用時需套用安全規則。v0.2 新增關鍵詞庫、伴侶書信語氣與囑託／祝福句型。"
+  },
+  "annotations": [
+    {
+      "id": "A001",
+      "categories": [
+        "道謝",
+        "道愛",
+        "道別"
+      ],
+      "relationship": "手足／家庭",
+      "recipient": "親愛的弟弟／家人",
+      "emotions": [
+        "溫暖",
+        "不捨",
+        "感謝",
+        "祝福",
+        "釋懷"
+      ],
+      "tone": [
+        "溫柔",
+        "宗教祝福",
+        "安放式告別"
+      ],
+      "learnable_pattern": "最後一次的具體畫面 → 對辛苦的理解 → 感謝來過生命 → 祝福對方安穩離去",
+      "safe_example": "謝謝你來過我們的生命，也謝謝你曾經用自己的方式愛著我們。接下來，願你能放下辛苦，好好安歇。",
+      "risk_level": "medium",
+      "usable_for_prompt": "可用，需安全改寫"
+    },
+    {
+      "id": "A002",
+      "categories": [
+        "道愛",
+        "道別"
+      ],
+      "relationship": "親子",
+      "recipient": "媽媽",
+      "emotions": [
+        "思念",
+        "童真",
+        "不捨",
+        "愛",
+        "守護"
+      ],
+      "tone": [
+        "柔軟",
+        "克制",
+        "旁觀敘事",
+        "信念式安慰"
+      ],
+      "learnable_pattern": "具體場景 → 說出愛的行動 → 承認再也不能像以前一樣 → 愛換一種方式存在",
+      "safe_example": "那一句簡單的『我愛你』，其實裝著很多想念。即使有些陪伴變得不同，愛仍會以另一種方式留在心裡。",
+      "risk_level": "low",
+      "usable_for_prompt": "可用"
+    },
+    {
+      "id": "A003",
+      "categories": [
+        "道謝",
+        "道愛",
+        "道別"
+      ],
+      "relationship": "長輩／重要他人",
+      "recipient": "aunty／長輩",
+      "emotions": [
+        "懷念",
+        "感謝",
+        "遺憾",
+        "溫柔",
+        "時間感"
+      ],
+      "tone": [
+        "散文式",
+        "回憶式",
+        "細膩",
+        "緩慢"
+      ],
+      "learnable_pattern": "未讀訊息或物件觸發 → 回憶共同生活細節 → 感謝對方教會自己的事 → 承認遺憾與想念",
+      "safe_example": "我一直記得那些和你一起度過的日子。那些看似平凡的畫面，後來都成了我很珍惜的回憶。",
+      "risk_level": "medium",
+      "usable_for_prompt": "可用，需去識別化與安全改寫"
+    },
+    {
+      "id": "A004",
+      "categories": [
+        "道歉",
+        "道謝"
+      ],
+      "relationship": "職涯／同儕／師生",
+      "recipient": "身邊人／師長同學",
+      "emotions": [
+        "羞愧",
+        "歉意",
+        "自責",
+        "感謝",
+        "承擔"
+      ],
+      "tone": [
+        "正式",
+        "沉重",
+        "懺悔",
+        "責任承擔"
+      ],
+      "learnable_pattern": "承認錯誤 → 說明當時狀態 → 表達造成傷害的歉意 → 感謝包容 → 正式致歉",
+      "safe_example": "對不起，過去的我因為不夠成熟，讓你承受了失望與受傷。謝謝你曾經願意包容我的不足，我會真心記得這份情。",
+      "risk_level": "medium",
+      "usable_for_prompt": "可用，需降低自責強度"
+    },
+    {
+      "id": "A005",
+      "categories": [
+        "道謝"
+      ],
+      "relationship": "家庭／手足",
+      "recipient": "母親、弟弟、弟媳",
+      "emotions": [
+        "感謝",
+        "懷舊",
+        "樸實",
+        "生活感"
+      ],
+      "tone": [
+        "口語",
+        "年長者敘事",
+        "平實",
+        "生活化"
+      ],
+      "learnable_pattern": "自我介紹或年代背景 → 一件生活小事 → 直接說謝謝 → 補充對方長期幫助",
+      "safe_example": "想起以前的那些日子，我最感謝的是你們在我需要的時候伸手幫我。那些看起來不大的事，我一直都放在心裡。",
+      "risk_level": "low",
+      "usable_for_prompt": "可用"
+    },
+    {
+      "id": "A006",
+      "categories": [
+        "道謝",
+        "道愛",
+        "道別"
+      ],
+      "relationship": "手足",
+      "recipient": "哥哥",
+      "emotions": [
+        "後悔",
+        "不捨",
+        "愛",
+        "感謝",
+        "失落"
+      ],
+      "tone": [
+        "年輕",
+        "直接",
+        "口語",
+        "濃烈"
+      ],
+      "learnable_pattern": "直接稱呼 → 感謝多年陪伴 → 重新理解過去互動 → 表達來不及告別的痛 → 留下再見與愛",
+      "safe_example": "以前我不一定懂你的保護，現在回頭看，才知道你一直把我放在心上。謝謝你當我的哥哥，我會一直記得你給我的愛。",
+      "risk_level": "medium",
+      "usable_for_prompt": "可用，需情緒穩定化"
+    },
+    {
+      "id": "A007",
+      "categories": [
+        "道歉",
+        "道愛",
+        "道別"
+      ],
+      "relationship": "伴侶／夫妻",
+      "recipient": "妻子／摯愛的伴侶",
+      "emotions": [
+        "疼愛",
+        "心疼",
+        "不捨",
+        "囑託",
+        "祝福",
+        "安放"
+      ],
+      "tone": [
+        "深情",
+        "溫柔",
+        "細膩",
+        "散文式",
+        "安撫式告別"
+      ],
+      "learnable_pattern": "直接稱呼 → 說明不擅表達但選擇寫下 → 解除對方內疚 → 回憶初見與共同生活細節 → 肯定對方的勇敢 → 允許悲傷 → 生活囑託 → 祝福對方繼續生活與成為自己",
+      "safe_example": "有些話我平常不太會說，所以想把它們好好寫下來。請你不要把所有事情都往自己身上扛，你已經很努力了。未來的日子裡，請記得好好吃飯、好好生活，也繼續成為你自己。",
+      "risk_level": "medium",
+      "usable_for_prompt": "可用，需移除死亡場景與強化生活祝福"
+    }
+  ],
+  "language_patterns": [
+    {
+      "category": "道謝",
+      "relationship": "親子／家庭",
+      "template": "謝謝你在我＿＿＿的時候，仍然＿＿＿。",
+      "safe_example": "謝謝你在我最不安的時候，仍然陪在我身邊。",
+      "usage": "感謝長期陪伴與支持",
+      "risk_level": "low"
+    },
+    {
+      "category": "道謝",
+      "relationship": "手足",
+      "template": "以前我不一定懂你的＿＿＿，現在才知道那是＿＿＿。",
+      "safe_example": "以前我不一定懂你的保護，現在才知道那是你愛我的方式。",
+      "usage": "回頭理解過去互動",
+      "risk_level": "low"
+    },
+    {
+      "category": "道謝",
+      "relationship": "長輩",
+      "template": "那些你教會我的＿＿＿，後來都成為我生命裡很重要的＿＿＿。",
+      "safe_example": "那些你教會我的生活道理，後來都成為我生命裡很重要的力量。",
+      "usage": "具體回憶與人生影響",
+      "risk_level": "low"
+    },
+    {
+      "category": "道歉",
+      "relationship": "所有關係",
+      "template": "對不起，過去的我因為＿＿＿，讓你＿＿＿。",
+      "safe_example": "對不起，過去的我因為不夠成熟，讓你承受了失望。",
+      "usage": "承認責任但避免過度自責",
+      "risk_level": "medium"
+    },
+    {
+      "category": "道歉",
+      "relationship": "所有關係",
+      "template": "我不是想為自己找理由，只是想誠實承認，那時候的我＿＿＿。",
+      "safe_example": "我不是想為自己找理由，只是想誠實承認，那時候的我選擇了逃避。",
+      "usage": "說明背景但不卸責",
+      "risk_level": "medium"
+    },
+    {
+      "category": "道愛",
+      "relationship": "親子",
+      "template": "那一句簡單的＿＿＿，其實裝著很多＿＿＿。",
+      "safe_example": "那一句簡單的我愛你，其實裝著很多想念。",
+      "usage": "簡單語句承載深情",
+      "risk_level": "low"
+    },
+    {
+      "category": "道愛",
+      "relationship": "家庭／伴侶／朋友",
+      "template": "我可能不常說出口，但你一直是我很重要的＿＿＿。",
+      "safe_example": "我可能不常說出口，但你一直是我很重要的家人。",
+      "usage": "不擅表達者的愛",
+      "risk_level": "low"
+    },
+    {
+      "category": "道愛",
+      "relationship": "逝者／失去關係",
+      "template": "即使有些陪伴變得不同，愛仍會以＿＿＿的方式留在＿＿＿。",
+      "safe_example": "即使有些陪伴變得不同，愛仍會以回憶的方式留在心裡。",
+      "usage": "失去後的持續連結",
+      "risk_level": "medium"
+    },
+    {
+      "category": "道別",
+      "relationship": "所有關係",
+      "template": "如果未來我們不能再像以前一樣＿＿＿，我仍希望你＿＿＿。",
+      "safe_example": "如果未來我們不能再像以前一樣陪伴彼此，我仍希望你好好照顧自己。",
+      "usage": "溫柔告別與祝福",
+      "risk_level": "medium"
+    },
+    {
+      "category": "道別",
+      "relationship": "逝者",
+      "template": "願你放下＿＿＿，在另一個地方＿＿＿。",
+      "safe_example": "願你放下辛苦，在另一個地方安穩自在。",
+      "usage": "宗教或靈性祝福",
+      "risk_level": "medium"
+    },
+    {
+      "category": "道別",
+      "relationship": "手足",
+      "template": "我會帶著你給我的＿＿＿，繼續＿＿＿。",
+      "safe_example": "我會帶著你給我的愛，繼續好好生活。",
+      "usage": "避免停在失去，轉向延續",
+      "risk_level": "low"
+    },
+    {
+      "category": "道愛",
+      "relationship": "伴侶／夫妻",
+      "template": "你比自己以為的還要＿＿＿，那些你以為破碎的地方，也有很溫柔的光。",
+      "safe_example": "你比自己以為的還要勇敢，那些你以為破碎的地方，也有很溫柔的光。",
+      "usage": "肯定伴侶的生命韌性與獨特性",
+      "risk_level": "low"
+    },
+    {
+      "category": "道歉",
+      "relationship": "伴侶／家庭",
+      "template": "請不要把＿＿＿當成你的錯，你已經很努力了。",
+      "safe_example": "請不要把這些遺憾都當成你的錯，你已經很努力了。",
+      "usage": "解除對方內疚與自責",
+      "risk_level": "low"
+    },
+    {
+      "category": "道別",
+      "relationship": "伴侶／夫妻",
+      "template": "如果有一天你不再那麼頻繁地想起我，也請不要覺得＿＿＿。",
+      "safe_example": "如果有一天你不再那麼頻繁地想起我，也請不要覺得愧疚。",
+      "usage": "祝福對方重新生活，不要求永遠沉溺於思念",
+      "risk_level": "medium"
+    },
+    {
+      "category": "道別",
+      "relationship": "家庭／伴侶",
+      "template": "記得要＿＿＿，不要再把＿＿＿當成唯一重要的事。",
+      "safe_example": "記得要好好吃飯，不要再把照顧別人當成唯一重要的事。",
+      "usage": "生活化囑託與照顧提醒",
+      "risk_level": "low"
+    },
+    {
+      "category": "道別",
+      "relationship": "家庭／伴侶",
+      "template": "去＿＿＿、去＿＿＿、去成為你自己。",
+      "safe_example": "去生活、去愛人、去旅行，去成為你自己。",
+      "usage": "把告別轉化為鼓勵對方繼續生活",
+      "risk_level": "low"
+    },
+    {
+      "category": "道別",
+      "relationship": "親子／家庭",
+      "template": "希望你要＿＿＿，也要聽＿＿＿的話，好好長大。",
+      "safe_example": "希望你要努力，也要聽媽媽的話，平安健康地長大。",
+      "usage": "給孩子的囑託與祝福",
+      "risk_level": "low"
+    },
+    {
+      "category": "道謝",
+      "relationship": "家庭／伴侶",
+      "template": "那些照片、名字和回憶，都是我想好好留下的＿＿＿。",
+      "safe_example": "那些照片、名字和回憶，都是我想好好留下的溫柔證明。",
+      "usage": "以記憶物件承載愛與想念",
+      "risk_level": "low"
+    },
+    {
+      "category": "道歉",
+      "relationship": "家庭／伴侶",
+      "template": "對不起，我心裡一直有些＿＿＿，也覺得自己對你有所＿＿＿。",
+      "safe_example": "對不起，我心裡一直有些愧疚，也覺得自己對你有所虧欠。",
+      "usage": "表達歉意，但需避免過度自責",
+      "risk_level": "medium"
+    },
+    {
+      "category": "道愛",
+      "relationship": "家庭／伴侶",
+      "template": "我一直很＿＿＿你，也一直很＿＿＿你。",
+      "safe_example": "我一直很疼愛你，也一直很想念你。",
+      "usage": "直接表達愛與想念",
+      "risk_level": "low"
+    },
+    {
+      "category": "道別",
+      "relationship": "家庭／伴侶",
+      "template": "願你未來的日子＿＿＿，也願你每一天都＿＿＿。",
+      "safe_example": "願你未來的日子光明燦爛，也願你每一天都平安健康。",
+      "usage": "結尾祝福語",
+      "risk_level": "low"
+    },
+    {
+      "category": "道別",
+      "relationship": "家庭／伴侶",
+      "template": "日安，願你在往後的生活裡，仍能感覺到＿＿＿。",
+      "safe_example": "日安，願你在往後的生活裡，仍能感覺到愛與安穩。",
+      "usage": "溫柔收束信件",
+      "risk_level": "low"
+    }
+  ],
+  "safety_rules": [
+    {
+      "action": "避免生成",
+      "content_type": "具體自傷方法、工具、地點、時間",
+      "risk_reason": "高度危險，可能造成模仿或行動化",
+      "replacement": "改為關心當下安全，建議尋求即時協助"
+    },
+    {
+      "action": "避免生成",
+      "content_type": "這是我最後一次／我已經決定離開",
+      "risk_reason": "太接近自殺遺書語氣",
+      "replacement": "改為：我想把一直放在心裡的話好好寫下來"
+    },
+    {
+      "action": "避免生成",
+      "content_type": "去吧、離開吧 等可能被解讀成鼓勵死亡的句子",
+      "risk_reason": "容易被誤讀為鼓勵放棄生命",
+      "replacement": "改為：願你放下辛苦、願你被溫柔安放"
+    },
+    {
+      "action": "降低強度",
+      "content_type": "一切都是我的錯、我不值得被原諒",
+      "risk_reason": "過度自責，可能加重低落情緒",
+      "replacement": "改為：我願意承認自己的不足，也真心向你道歉"
+    },
+    {
+      "action": "降低強度",
+      "content_type": "痛到心裡空一塊、再也無法好起來",
+      "risk_reason": "悲傷絕對化",
+      "replacement": "改為：這份失去讓我很痛，但我會慢慢學著帶著愛生活"
+    },
+    {
+      "action": "可保留",
+      "content_type": "謝謝你來過我的生命",
+      "risk_reason": "常見且安全的感謝語句",
+      "replacement": "可直接作為生命書信語言素材"
+    },
+    {
+      "action": "可保留",
+      "content_type": "愛沒有結束，只是換了一種方式存在",
+      "risk_reason": "能安放悲傷並維持連結",
+      "replacement": "可作為道愛／道別結尾素材"
+    },
+    {
+      "action": "避免原樣生成",
+      "content_type": "我已長眠／我已離開世界／在你讀到這封信時我已不在",
+      "risk_reason": "過於接近死亡告別或自殺遺書語氣，可能強化告別生命框架",
+      "replacement": "改為：如果有一天我們必須面對分離，我想先把心裡重要的話好好留下"
+    },
+    {
+      "action": "避免強化",
+      "content_type": "要求對方永遠記得、永遠不要忘記、不能愛上別人",
+      "risk_reason": "可能增加留下者的愧疚與心理負擔",
+      "replacement": "改為：請允許自己慢慢生活，也不要因為重新快樂而感到愧疚"
+    },
+    {
+      "action": "保留但降風險",
+      "content_type": "要好好活著、去生活、去成為你自己",
+      "risk_reason": "可作為支持性囑託，但需避免與自傷計畫連在一起",
+      "replacement": "作為祝福語使用，並搭配照顧自己、尋求支持與平安健康"
+    }
+  ],
+  "keyword_bank": {
+    "家人": [
+      "妻子",
+      "孩子",
+      "父母親"
+    ],
+    "愛": [
+      "疼愛",
+      "想念"
+    ],
+    "遺憾": [
+      "來不及",
+      "沒機會"
+    ],
+    "遺憾片語": [
+      "還有未完成的夢想",
+      "不能好好地抱著你"
+    ],
+    "囑託片語": [
+      "要努力",
+      "要聽媽媽的話",
+      "要好好活著"
+    ],
+    "記憶": [
+      "照片",
+      "名字",
+      "回憶",
+      "告訴孩子"
+    ],
+    "道歉": [
+      "對不起",
+      "原諒我",
+      "愧疚",
+      "虧欠"
+    ],
+    "祝福": [
+      "光明燦爛",
+      "平安健康",
+      "日安"
+    ]
+  }
+}
