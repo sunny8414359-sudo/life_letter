@@ -7,7 +7,25 @@
   <meta name="description" content="以道謝、道歉、道愛、道別為核心的生命書信引導平台。" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="consent-locked">
+  <div id="consentModal" class="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="consent-dialog">
+      <p class="eyebrow">Before entering</p>
+      <h2 id="consentTitle">使用提醒</h2>
+      <p class="consent-lead">在開始書寫之前，請先閱讀這段提醒。這裡是一個整理關係與情感的安心書寫空間，不是鼓勵死亡、自傷或放棄生命的平台。</p>
+      <div class="consent-list">
+        <p><strong>平台初衷</strong><br>本平台希望透過「道謝、道歉、道愛、道別」的引導，協助你整理想說卻不容易說出口的話。</p>
+        <p><strong>使用方式</strong><br>你可以慢慢書寫，不需要一次寫得完美。平台會在你的瀏覽器中整理成一封生命書信，內容不會被上傳或儲存。</p>
+        <p><strong>照顧自己</strong><br>生命書寫可能喚起難過、思念或遺憾。若你感到明顯心理不適、情緒難以平復，或出現傷害自己的念頭，請先暫停使用，並尋求心理師、學校諮商中心、身邊信任的人或當地緊急協助。</p>
+      </div>
+      <label class="consent-check">
+        <input id="consentCheckbox" type="checkbox" />
+        <span>我已閱讀並了解上述提醒，願意以照顧自己的方式開始書寫。</span>
+      </label>
+      <button id="agreeBtn" class="consent-button" type="button" disabled>同意並進入平台</button>
+    </div>
+  </div>
+
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 

@@ -1,3 +1,26 @@
+const consentModal = document.getElementById('consentModal');
+const consentCheckbox = document.getElementById('consentCheckbox');
+const agreeBtn = document.getElementById('agreeBtn');
+
+function openPlatformAfterConsent() {
+  document.body.classList.remove('consent-locked');
+  if (consentModal) consentModal.classList.add('hidden');
+  sessionStorage.setItem('lifeLetterConsent', 'agreed');
+}
+
+if (sessionStorage.getItem('lifeLetterConsent') === 'agreed') {
+  openPlatformAfterConsent();
+}
+
+if (consentCheckbox && agreeBtn) {
+  consentCheckbox.addEventListener('change', () => {
+    agreeBtn.disabled = !consentCheckbox.checked;
+  });
+  agreeBtn.addEventListener('click', () => {
+    if (consentCheckbox.checked) openPlatformAfterConsent();
+  });
+}
+
 let DB = {};
 
 const form = document.getElementById('letterForm');

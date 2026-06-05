@@ -558,3 +558,111 @@ summary {
   .sticky-actions { width: 100%; border-radius: 24px; }
   .sticky-actions button { flex: 1 1 180px; }
 }
+
+/* Consent modal */
+body.consent-locked {
+  overflow: hidden;
+}
+body.consent-locked .page,
+body.consent-locked .ambient {
+  filter: blur(5px);
+  pointer-events: none;
+  user-select: none;
+}
+.consent-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background:
+    radial-gradient(circle at 20% 18%, rgba(224, 184, 158, .34), transparent 28%),
+    radial-gradient(circle at 78% 70%, rgba(141, 150, 121, .26), transparent 34%),
+    rgba(58, 44, 35, .42);
+  backdrop-filter: blur(14px);
+}
+.consent-modal.hidden {
+  display: none;
+}
+.consent-dialog {
+  width: min(620px, 100%);
+  max-height: min(86vh, 760px);
+  overflow: auto;
+  padding: 34px;
+  border-radius: 34px;
+  background:
+    linear-gradient(145deg, rgba(255, 253, 248, .96), rgba(247, 235, 222, .94));
+  border: 1px solid rgba(144, 107, 79, .2);
+  box-shadow: 0 30px 90px rgba(70, 47, 31, .28);
+}
+.consent-dialog h2 {
+  margin: 4px 0 12px;
+  font-size: clamp(30px, 5vw, 44px);
+  color: var(--accent-dark);
+  letter-spacing: -.04em;
+}
+.consent-lead {
+  margin: 0 0 18px;
+  color: #5d4d43;
+  font-size: 17px;
+  line-height: 1.85;
+}
+.consent-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+.consent-list p {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, .58);
+  border: 1px solid rgba(144, 107, 79, .13);
+  color: #5d4d43;
+  line-height: 1.75;
+}
+.consent-list strong {
+  color: var(--accent-dark);
+}
+.consent-check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 18px 0 20px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  background: rgba(141, 150, 121, .11);
+  color: #53483f;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.consent-check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+.consent-button {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 16px 22px;
+  color: white;
+  background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 16px 32px rgba(117, 80, 54, .22);
+}
+.consent-button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+  box-shadow: none;
+}
+@media (max-width: 760px) {
+  .consent-dialog {
+    padding: 26px 20px;
+    border-radius: 28px;
+  }
+}
