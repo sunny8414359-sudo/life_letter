@@ -5,12 +5,14 @@ const agreeBtn = document.getElementById('agreeBtn');
 function openPlatformAfterConsent() {
   document.body.classList.remove('consent-locked');
   if (consentModal) consentModal.classList.add('hidden');
-  sessionStorage.setItem('lifeLetterConsent', 'agreed');
 }
 
-if (sessionStorage.getItem('lifeLetterConsent') === 'agreed') {
-  openPlatformAfterConsent();
+// 每次進入網頁都重新顯示使用提醒。
+// 不使用 sessionStorage，避免使用者上次同意後，重新整理時彈窗不再出現。
+if (consentModal) {
+  consentModal.classList.remove('hidden');
 }
+document.body.classList.add('consent-locked');
 
 if (consentCheckbox && agreeBtn) {
   consentCheckbox.addEventListener('change', () => {
