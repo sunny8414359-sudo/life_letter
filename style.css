@@ -66,7 +66,9 @@ body::before {
 }
 
 .hero-panel,
+.meaning-card,
 .notice-card,
+.care-card,
 .form-card,
 .result-card {
   border: 1px solid var(--line);
@@ -204,6 +206,96 @@ button:disabled { opacity: .58; cursor: wait; transform: none; box-shadow: none;
   padding: 5px 12px;
   font-size: 13px;
   font-weight: 900;
+}
+
+
+.meaning-card {
+  border-radius: 34px;
+  margin: 22px 0;
+  padding: clamp(22px, 4vw, 34px);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255,255,255,.78), transparent 34%),
+    linear-gradient(135deg, rgba(255, 249, 240, .86), rgba(244, 226, 211, .78));
+}
+.meaning-head {
+  max-width: 840px;
+  margin-bottom: 22px;
+}
+.meaning-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.26;
+  color: var(--accent-dark);
+}
+.meaning-head p {
+  margin: 0;
+  color: var(--muted);
+}
+.meaning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.meaning-grid article {
+  min-height: 210px;
+  padding: 22px;
+  border-radius: 26px;
+  background: rgba(255, 253, 249, .72);
+  border: 1px solid rgba(144, 107, 79, .16);
+  box-shadow: var(--soft-shadow);
+}
+.meaning-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: #fff;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--rose), var(--accent));
+  margin-bottom: 14px;
+}
+.meaning-grid h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+.meaning-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.care-card {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 20px;
+  align-items: start;
+  border-radius: 30px;
+  margin: 22px 0 8px;
+  padding: 24px 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 243, .88), rgba(238, 225, 210, .8)),
+    radial-gradient(circle at 100% 0%, rgba(141,150,121,.16), transparent 34%);
+}
+.care-symbol {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: #fff;
+  font-size: 26px;
+  background: linear-gradient(135deg, var(--sage), #6d735c);
+  box-shadow: 0 12px 26px rgba(109, 115, 92, .22);
+}
+.care-card h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: var(--accent-dark);
+}
+.care-card p {
+  margin: 0;
+  color: #5f5147;
 }
 
 .notice-card {
@@ -365,7 +457,97 @@ summary {
 @media (max-width: 880px) {
   .hero-panel { grid-template-columns: 1fr; border-radius: 32px; }
   .sanctuary-card { min-height: auto; }
-  .notice-card { grid-template-columns: 1fr; }
+  
+.meaning-card {
+  border-radius: 34px;
+  margin: 22px 0;
+  padding: clamp(22px, 4vw, 34px);
+  background:
+    radial-gradient(circle at 8% 12%, rgba(255,255,255,.78), transparent 34%),
+    linear-gradient(135deg, rgba(255, 249, 240, .86), rgba(244, 226, 211, .78));
+}
+.meaning-head {
+  max-width: 840px;
+  margin-bottom: 22px;
+}
+.meaning-head h2 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.26;
+  color: var(--accent-dark);
+}
+.meaning-head p {
+  margin: 0;
+  color: var(--muted);
+}
+.meaning-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.meaning-grid article {
+  min-height: 210px;
+  padding: 22px;
+  border-radius: 26px;
+  background: rgba(255, 253, 249, .72);
+  border: 1px solid rgba(144, 107, 79, .16);
+  box-shadow: var(--soft-shadow);
+}
+.meaning-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: #fff;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--rose), var(--accent));
+  margin-bottom: 14px;
+}
+.meaning-grid h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+.meaning-grid p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+.care-card {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 20px;
+  align-items: start;
+  border-radius: 30px;
+  margin: 22px 0 8px;
+  padding: 24px 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 250, 243, .88), rgba(238, 225, 210, .8)),
+    radial-gradient(circle at 100% 0%, rgba(141,150,121,.16), transparent 34%);
+}
+.care-symbol {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: #fff;
+  font-size: 26px;
+  background: linear-gradient(135deg, var(--sage), #6d735c);
+  box-shadow: 0 12px 26px rgba(109, 115, 92, .22);
+}
+.care-card h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  color: var(--accent-dark);
+}
+.care-card p {
+  margin: 0;
+  color: #5f5147;
+}
+
+.notice-card { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .page { width: min(100% - 22px, 1120px); padding-top: 18px; }
